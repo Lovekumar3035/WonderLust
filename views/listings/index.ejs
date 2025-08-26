@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>WanderLust | Stays</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .logo-font {
+            font-family: 'Pacifico', cursive;
+        }
+
+        .marquee {
+            overflow: hidden;
+            white-space: nowrap;
+            box-sizing: border-box;
+        }
+
+        .marquee span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 12s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 transition duration-500" id="main-body">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md py-5 sticky top-0 z-50">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <h1 class="text-3xl logo-font text-teal-600 tracking-wide">WanderLust 🌍</h1>
+            <div class="flex gap-4 items-center">
+                <a href="/listings/new"
+                    class="bg-teal-500 text-white px-5 py-2 rounded-full shadow hover:bg-teal-600 transition text-base font-medium">
+                    + New Stay
+                </a>
+                <button id="themeToggle"
+                    class="border border-teal-500 text-teal-500 px-3 py-2 rounded-full hover:bg-teal-500 hover:text-white transition">
+                    🌙 Dark
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Marquee -->
+    <div class="bg-teal-500 text-white py-2 marquee">
+        <span class="text-lg">✨ Explore Unique Stays | New stays every week | Book your dream vacation today! ✈️ 🌴
+            🌊</span>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="bg-teal-500 text-white text-center py-16" id="hero">
+        <h2 class="text-5xl font-bold mb-4">Discover Unique Stays Across the World 🌎</h2>
+        <p class="text-lg mb-6">From cozy cabins to beachfront villas — find your perfect getaway.</p>
+        <a href="/listings/new"
+            class="bg-white text-teal-600 font-semibold py-3 px-6 rounded shadow hover:bg-gray-100">List Your Stay</a>
+    </section>
+
+    <!-- Featured Destinations -->
+    <section class="container mx-auto px-4 py-12">
+        <h3 class="text-3xl font-bold mb-8 text-teal-600 dark:text-teal-400">🌟 Featured Destinations</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            <div class="relative overflow-hidden rounded-lg shadow featured">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+                    class="w-full h-48 object-cover">
+                <div class="absolute bottom-0 left-0 bg-black bg-opacity-50 text-white p-2">Goa, India</div>
+            </div>
+            <div class="relative overflow-hidden rounded-lg shadow featured">
+                <img src="https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba"
+                    class="w-full h-48 object-cover">
+                <div class="absolute bottom-0 left-0 bg-black bg-opacity-50 text-white p-2">Paris, France</div>
+            </div>
+            <div class="relative overflow-hidden rounded-lg shadow featured">
+                <img src="https://images.unsplash.com/photo-1560347876-aeef00ee58a1" class="w-full h-48 object-cover">
+                <div class="absolute bottom-0 left-0 bg-black bg-opacity-50 text-white p-2">Maldives</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Stays Section -->
+    <section class="container mx-auto px-4 py-12">
+        <header class="flex justify-between items-center mb-8">
+            <h3 class="text-3xl font-bold text-teal-600 dark:text-teal-400">🏨 Latest Stays</h3>
+        </header>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="stayCardsContainer">
+            <% for (let stay of alllistings) { %>
+                <div class="bg-white rounded-lg shadow hover:shadow-lg overflow-hidden stay-card">
+                    <a href="/listings/<%= stay._id %>">
+                        <img src="<%= stay.image.url %>" class="w-full h-48 object-cover">
+                    </a>
+                    <div class="p-4">
+                        <h2 class="text-xl font-bold mb-1">
+                            <%= stay.title %>
+                        </h2>
+                        <p class="text-gray-600">₹<%= stay.price %> / night</p>
+                        <a href="/listings/<%= stay._id %>" class="text-teal-500">View Details</a>
+                    </div>
+                </div>
+                <% } %>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 text-center py-6 mt-12">
+        <p>© 2025 WanderLust. All rights reserved.</p>
+        <div class="mt-2 space-x-4">
+            <a href="#" class="hover:text-white">Privacy Policy</a>
+            <a href="#" class="hover:text-white">Terms</a>
+            <a href="#" class="hover:text-white">Support</a>
+        </div>
+    </footer>
+
+    <!-- GSAP Animations -->
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Navbar fade in
+        gsap.from("nav", { y: -50, opacity: 0, duration: 0.5 });
+
+        // Hero Section fade
+        gsap.from("#hero h2", { opacity: 0, y: -20, duration: 0.8 });
+        gsap.from("#hero p", { opacity: 0, y: 20, duration: 0.8, delay: 0.2 });
+        gsap.from("#hero a", { opacity: 0, scale: 0.95, duration: 0.6, delay: 0.4 });
+
+        // Featured images animation on scroll
+        gsap.from(".featured", {
+            opacity: 0,
+            y: 30,
+            duration: 0.8,
+            stagger: 0.3,
+            scrollTrigger: {
+                trigger: ".featured",
+                start: "top 90%",
+            }
+        });
+
+        // Stay cards animation on scroll
+        gsap.from(".stay-card", {
+            opacity: 0,
+            scale: 0.9,
+            duration: 0.8,
+            stagger: 0.2,
+            scrollTrigger: {
+                trigger: ".stay-card",
+                start: "top 90%",
+            }
+        });
+
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.getElementById('main-body');
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('bg-gray-900');
+            body.classList.toggle('text-white');
+            document.querySelectorAll('h3, h2, p, a, h1').forEach(el => {
+                el.classList.toggle('text-white');
+                el.classList.toggle('text-gray-800');
+            });
+            themeToggle.textContent = body.classList.contains('bg-gray-900') ? '☀️ Light' : '🌙 Dark';
+        });
+    </script>
+
+</body>
+
+</html>

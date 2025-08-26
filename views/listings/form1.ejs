@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Create New Stay | WanderLust</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 text-gray-800 p-8">
+
+    <div class="max-w-2xl mx-auto mt-10 bg-white p-8 rounded-lg shadow-lg">
+        <h1 class="text-3xl font-bold mb-8 text-center text-teal-600">🏝️ Add a New Luxury Stay</h1>
+
+        <form action="/listings" method="POST" class="space-y-6">
+
+            <!-- Stay Title -->
+            <div>
+                <label for="title" class="block text-gray-700 font-semibold mb-2">🏷️ Stay Name:</label>
+                <input type="text" id="title" name="title" placeholder="Ex: The Royal Cliff Pool Villa" required
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-teal-500 focus:outline-none">
+            </div>
+
+            <!-- Description -->
+            <div>
+                <label for="description" class="block text-gray-700 font-semibold mb-2">📝 Description:</label>
+                <textarea id="description" name="description" rows="4"
+                    placeholder="Ex: An elegant beachfront villa with private infinity pool and sea-facing jacuzzi."
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-teal-500 focus:outline-none"></textarea>
+            </div>
+
+            <!-- Image URL -->
+            <div>
+                <label for="imageUrl" class="block text-gray-700 font-semibold mb-2">🖼️ Stay Image URL:</label>
+                <input type="url" id="imageUrl" name="image"
+                    value="https://images.unsplash.com/photo-1501117716987-c8e004e3a37f?auto=format&fit=crop&w=800&q=60"
+                    placeholder="Paste your stay’s photo URL here"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-teal-500 focus:outline-none">
+            </div>
+
+            <!-- Price -->
+            <div>
+                <label for="price" class="block text-gray-700 font-semibold mb-2">💰 Price Per Night (₹):</label>
+                <input type="number" id="price" name="price" placeholder="Ex: 8500" required
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-teal-500 focus:outline-none">
+            </div>
+
+            <!-- Location -->
+            <div>
+                <label for="location" class="block text-gray-700 font-semibold mb-2">📍 Exact Location:</label>
+                <input type="text" id="location" name="location" placeholder="Ex: Jaisalmer Desert Campsite"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-teal-500 focus:outline-none">
+            </div>
+
+            <!-- Country -->
+            <div>
+                <label for="country" class="block text-gray-700 font-semibold mb-2">🌏 Country:</label>
+                <input type="text" id="country" name="country" placeholder="Ex: India"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-teal-500 focus:outline-none">
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex flex-wrap justify-center gap-4 mt-8">
+                <button type="submit"
+                    class="bg-teal-600 text-white px-6 py-2 rounded-md hover:bg-teal-700 transition duration-300">
+                    ➕ Add Stay
+                </button>
+
+                <a href="/stays"
+                    class="bg-gray-300 text-gray-800 px-6 py-2 rounded-md hover:bg-gray-400 transition duration-300">
+                    ⬅️ Back to Stays
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+</body>
+
+</html>

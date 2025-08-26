@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Property | WanderLust</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+    <div class="max-w-2xl mx-auto mt-12 bg-white p-10 rounded-lg shadow-lg" id="formCard">
+        <h1 class="text-4xl font-bold mb-8 text-center text-teal-600">✏️ Update Property Details</h1>
+
+        <form action="/listings/<%= listing._id %>?_method=PUT" method="POST" class="space-y-6">
+
+            <!-- Title -->
+            <div>
+                <label for="title" class="block text-gray-700 font-semibold mb-2">🏷️ Property Name:</label>
+                <input type="text" id="title" name="title" value="<%= listing.title %>" required
+                    placeholder="Ex: Ocean Pearl Beach Villa"
+                    class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none">
+            </div>
+
+            <!-- Description -->
+            <div>
+                <label for="description" class="block text-gray-700 font-semibold mb-2">📝 Description:</label>
+                <textarea id="description" name="description" rows="4"
+                    placeholder="Ex: A tranquil escape with panoramic ocean views and a private pool."
+                    class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none"><%= listing.description %></textarea>
+            </div>
+
+            <!-- Image URL -->
+            <div>
+                <label for="imageUrl" class="block text-gray-700 font-semibold mb-2">🖼️ Image URL:</label>
+                <input type="url" id="imageUrl" name="image.url" value="<%= listing.image.url %>"
+                    placeholder="Ex: https://images.unsplash.com/photo-..."
+                    class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none">
+            </div>
+
+            <!-- Price -->
+            <div>
+                <label for="price" class="block text-gray-700 font-semibold mb-2">💰 Price Per Night (₹):</label>
+                <input type="number" id="price" name="price" value="<%= listing.price %>" required
+                    placeholder="Ex: 9500"
+                    class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none">
+            </div>
+
+            <!-- Location -->
+            <div>
+                <label for="location" class="block text-gray-700 font-semibold mb-2">📍 Exact Location:</label>
+                <input type="text" id="location" name="location" value="<%= listing.location %>"
+                    placeholder="Ex: Nainital Hillside Cottage"
+                    class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none">
+            </div>
+
+            <!-- Country -->
+            <div>
+                <label for="country" class="block text-gray-700 font-semibold mb-2">🌏 Country:</label>
+                <input type="text" id="country" name="country" value="<%= listing.country %>" placeholder="Ex: India"
+                    class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none">
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center pt-2">
+                <button type="submit"
+                    class="bg-green-600 text-white px-8 py-2 rounded-md shadow hover:bg-green-700 transition-all duration-300">✅
+                    Save Changes</button>
+            </div>
+
+        </form>
+
+        <!-- Back Link -->
+        <div class="text-center mt-8">
+            <a href="/listings"
+                class="text-blue-600 hover:underline font-medium text-sm transition hover:text-blue-700">← Back to
+                Listings</a>
+        </div>
+    </div>
+
+    <!-- GSAP Animations -->
+    <script>
+        gsap.from("#formCard", { y: 80, opacity: 0, duration: 1 });
+        gsap.from("h1", { scale: 0.8, opacity: 0, duration: 1, delay: 0.2 });
+        gsap.from("form > div", { opacity: 0, y: 30, duration: 0.8, stagger: 0.2, delay: 0.4 });
+    </script>
+
+</body>
+
+</html>
